@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Jorge Artiles Sánchez, orientado a análisis de datos y Data Science, con formación en IA y Big Data y experiencia en administración de sistemas.">
+<title>Jorge Artiles Sánchez | Portfolio de Análisis de Datos y Data Science</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --panel: #17171b;
+  --line: #3c3431;
+  --text: #fff7ef;
+  --muted: #d7c9c0;
+  --accent: #ffc69e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 "Inter", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a:hover { color: var(--accent); }
+.wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap, footer .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px 24px; flex-wrap: wrap; padding-block: 16px;
+}
+nav { display: flex; align-items: center; gap: 8px clamp(14px, 3vw, 28px); flex-wrap: wrap; }
+.brand { font-weight: 750; }
+nav a, .brand, .button, .project-link { text-decoration: none; }
+nav a { font-size: .9rem; }
+.hero {
+  position: relative;
+  padding-block: clamp(62px, 10vw, 125px);
+}
+h1, h2, h3, p { margin: 0; }
+.hero h1 { margin: 16px 0 23px; }
+.hero h1 span { display: block; color: var(--accent); }
+.hero .intro { max-width: 62ch; font-size: clamp(1rem, 2vw, 1.15rem); }
+p, li { color: var(--muted); }
+.kicker, .meta { color: var(--accent); font-weight: 650; font-size: .86rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+.button, .project-link { display: inline-flex; align-items: center; gap: .55em; font-weight: 700; }
+.button { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 9px; }
+.button.primary { background: #ffba89; border-color: #bf713f; color: #3a2117; }
+.button.primary:hover { background: #ffceab; }
+.section { border-top: 1px solid var(--line); padding-block: clamp(42px, 7vw, 72px); }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.05em; margin-bottom: 24px; }
+h3 { font-size: clamp(1.3rem, 3vw, 1.62rem); letter-spacing: -.035em; line-height: 1.2; margin: 7px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 32px); }
+.project { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.project-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(20px, 4vw, 32px); }
+.project-art { display: grid; place-items: center; min-height: 125px; background: linear-gradient(120deg, #38221b, #1c181b); color: #ffc69e; }
+.project-art.model { background: linear-gradient(120deg, #2e202b, #21191c); color: #ffbfa2; }
+.symbol { display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid currentColor; border-radius: 17px; font: 700 1.4rem ui-monospace, monospace; transform: rotate(-8deg); }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 16px 0 0; }
+.tags li { border: 1px solid var(--line); border-radius: 50px; padding: 2px 10px; font-size: .82rem; }
+.project-link { padding-top: 20px; margin-top: auto; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+.ambient {
+  position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+}
+body { isolation: isolate; }
+.ambient video {
+  display: block; width: 100%; height: 100%; object-fit: cover; opacity: .68;
+}
+.ambient::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #09090bd9, #09090b72 65%, #09090b55);
+}
+@media (max-width: 700px) { .ambient video { opacity: .48; } }
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 27%); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5.35rem); line-height: 1.02; letter-spacing: -.065em; }
+.hero .button:not(.primary) { background: #17171b; }
+.profile-tile { margin: 0; padding: 14px; border: 1px solid #51403a; border-radius: 26px; background: #17171b; box-shadow: 0 16px 46px #0008; }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 17px; object-fit: cover; object-position: center 38%; }
+.profile-tile figcaption { padding: 12px 4px 2px; color: var(--muted); font-size: .92rem; }
+.profile-tile strong { display: block; color: var(--text); }
+.card { box-shadow: 0 8px 26px #0004; }
+.contact { background: #21191c80; }
+.contact h2 { margin-bottom: 12px; }
+.skip { position: absolute; left: 12px; top: 12px; z-index: 1; padding: 8px 12px; background: #17171b; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+@media (max-width: 760px) {
+  .hero-layout { grid-template-columns: 1fr; }
+  .profile-tile { max-width: 250px; }
+}
+
+.featured-project { grid-column: 1 / -1; }
+.result { margin-top: 18px; width: 100%; }
+.result summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+.result p { margin-block: 8px; }
+.result table { width: 100%; border-collapse: collapse; margin-block: 10px; font-size: .9rem; }
+.result caption { text-align: left; color: var(--muted); }
+.result th, .result td { padding: .3rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  header .wrap { align-items: flex-start; }
+  nav { width: 100%; gap: 2px 14px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero { padding-block: 36px 44px; }
+  .hero-layout { gap: 24px; }
+  .hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.4rem); }
+  .profile-tile { max-width: 185px; }
+  .button, .project-link { min-height: 44px; }
+  .project-content { min-width: 0; overflow-wrap: anywhere; }
+  .result table { table-layout: fixed; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body id="inicio">
+<div class="ambient" aria-hidden="true"><video autoplay muted loop playsinline poster="./fondo.jpg" src="./fondo.mp4"></video></div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="wrap">
+  <a class="brand" href="#inicio">Jorge Artiles Sánchez</a>
+  <nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+<main id="contenido">
+<section class="hero"><div class="wrap hero-layout"><div>
+  <p class="kicker">Jorge Artiles Sánchez · Ingenio, Gran Canaria</p>
+  <h1>Análisis de datos <span>y Data Science</span></h1>
+  <p class="intro">Busco oportunidades junior en análisis de datos y Data Science. Trabajo con Python, SQL y Excel, y aplico machine learning en mis proyectos. También estoy abierto a puestos de administración de sistemas, área en la que tengo experiencia profesional.</p>
+  <div class="actions">
+    <a class="button" href="#curriculum">Ver CV <span aria-hidden="true">↓</span></a>
+    <a class="button primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+    <a class="button" href="https://es.linkedin.com/in/jorge-artiles-sanchez-444990303">LinkedIn <span aria-hidden="true">↗</span></a>
+    <a class="button" href="https://github.com/jorgeartsan-lgtm">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</div><figure class="profile-tile">
+  <img class="portrait" alt="Foto de Jorge Artiles Sánchez" width="912" height="1177" src="./jorge-artiles.jpg">
+  <figcaption><strong>Jorge Artiles Sánchez</strong>Ingenio, Gran Canaria</figcaption>
+</figure></div></section>
+<section class="section" id="proyectos"><div class="wrap">
+  <h2>Proyectos de datos y automatización</h2>
+  <div class="grid">
+    <article class="card project featured-project">
+      <div class="project-content">
+        <p class="meta">Data Science · Proyecto académico en equipo · En desarrollo</p>
+        <h3>RecipePredict AI</h3>
+        <p>El objetivo es estimar si un Short de cocina rendirá por debajo, cerca o por encima de la media de su canal durante los primeros siete días. El proyecto combina metadatos, métricas de audiencia y características audiovisuales.</p>
+        <p>Mi aportación incluye la extracción de métricas de YouTube, la consolidación de datos y la revisión de la cobertura diaria para preparar la muestra del análisis exploratorio.</p>
+        <ul class="tags" aria-label="Tecnologías de RecipePredict AI"><li>Python</li><li>YouTube Data API</li><li>YouTube Analytics API</li><li>Análisis exploratorio</li></ul>
+        <details class="result" open>
+          <summary>Muestra de resultado · Extracción de datos</summary>
+          <p>Una extracción de un canal produjo <strong>82 vídeos y 2.994 filas de rendimiento diario</strong>. Con estos registros comprobé qué vídeos disponían de datos para sus primeros siete días. El equipo continúa preparando los datos para el modelado.</p>
+        </details>
+      </div>
+    </article>
+    <article class="card project">
+      <div class="project-art model" aria-hidden="true"><div class="symbol">ML</div></div>
+      <div class="project-content">
+        <p class="meta">Machine Learning · Clasificación</p>
+        <h3>Predicción del comportamiento de compra de clientes</h3>
+        <p>Modelo de regresión logística para predecir la respuesta de clientes a campañas de marketing. Preparé 1.000 registros sintéticos para entrenar el modelo y evaluar las predicciones con exactitud, precisión, exhaustividad y F1.</p>
+        <ul class="tags" aria-label="Tecnologías del modelo"><li>Python</li><li>pandas</li><li>scikit-learn</li></ul>
+        <details class="result">
+          <summary>Ver resultados del modelo</summary>
+          <p><strong>52,0 % de exactitud y 49,5 % de F1</strong> en 196 casos de prueba con datos sintéticos. La clase positiva representa a los clientes que respondieron a la campaña.</p>
+          <table>
+            <caption>Matriz de confusión · Regresión logística</caption>
+            <thead><tr><th scope="col">Clase real</th><th scope="col">Predijo no</th><th scope="col">Predijo sí</th></tr></thead>
+            <tbody><tr><th scope="row">No respondió</th><td>56</td><td>47</td></tr><tr><th scope="row">Sí respondió</th><td>47</td><td>46</td></tr></tbody>
+          </table>
+          <p>El modelo dejó sin detectar 47 de las 93 respuestas positivas y obtuvo una exactitud ligeramente inferior a la de predecir siempre la clase más frecuente (52,6 %).</p>
+        </details>
+        <a class="project-link" href="https://github.com/jorgeartsan-lgtm/prediccion-comportamiento-clientes" aria-label="Ver el proyecto de predicción en GitHub">Ver repositorio <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card project">
+      <div class="project-art" aria-hidden="true"><div class="symbol">FM</div></div>
+      <div class="project-content">
+        <p class="meta">Automatización · Aplicación de escritorio</p>
+        <h3>FileMind</h3>
+        <p>Aplicación para Windows que clasifica y organiza archivos. Detecta duplicados exactos con SHA-256, envía los casos dudosos a revisión y guarda un historial para deshacer cambios. Probé la aplicación con hasta 50.000 archivos.</p>
+        <ul class="tags" aria-label="Tecnologías de FileMind"><li>Python</li><li>PySide6</li><li>SQLite</li><li>SHA-256</li></ul>
+        <a class="project-link" href="https://github.com/jorgeartsan-lgtm/FileMind" aria-label="Ver FileMind en GitHub">Ver repositorio <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</div></section>
+<section class="section" id="experiencia"><div class="wrap">
+<h2>Experiencia</h2>
+<article class="card">
+  <p class="meta">Ministerio de Defensa · Militar profesional · 2019–2025</p>
+  <h3>Administración de sistemas y apoyo administrativo</h3>
+  <p>Durante mis dos últimos años en el Ejército, combiné la administración de sistemas con funciones de auxiliar administrativo.</p>
+  <ul>
+    <li>Gestioné cuentas de usuario, permisos y accesos a recursos de red.</li>
+    <li>Diagnostiqué y resolví incidencias de software y hardware en <strong>más de 40 equipos</strong>.</li>
+    <li>Apliqué actualizaciones y parches de software, participé en auditorías de red y documenté las actuaciones.</li>
+  </ul>
+</article>
+</div></section>
+<section class="section" id="formacion"><div class="wrap">
+<h2>Formación y herramientas</h2>
+<div class="grid">
+<article class="card"><h3>Formación</h3><ul><li>Data Science &amp; Big Data con IA, Evolve. En curso.</li><li>Especialización en Inteligencia Artificial y Big Data, Ilerna (2025–2026).</li><li>CFGS en Administración de Sistemas Informáticos en Red (ASIR), Universae (2024–2025).</li></ul></article>
+<article class="card"><h3>Datos y machine learning</h3><ul class="tags"><li>Python</li><li>SQL</li><li>Excel</li><li>pandas</li><li>scikit-learn</li><li>Jupyter</li><li>SQLite</li><li>Git y GitHub</li></ul><h3 style="margin-top: 20px">Administración de sistemas</h3><ul class="tags"><li>GNU/Linux</li><li>Windows</li><li>Active Directory</li></ul></article>
+</div></div></section>
+<section class="section" id="curriculum"><div class="wrap">
+  <h2>Currículum</h2>
+  <div class="actions">
+    <a class="button primary" id="abrir-cv" href="./CV-Jorge-Artiles-Sanchez.pdf" target="_blank" rel="noopener">Abrir CV (PDF) <span aria-hidden="true">↗</span></a>
+    <a class="button" id="descargar-cv" href="./CV-Jorge-Artiles-Sanchez.pdf" download="CV-Jorge-Artiles-Sanchez.pdf">Descargar CV</a>
+  </div>
+</div></section>
+<section class="section contact" id="contacto"><div class="wrap">
+  <h2>Contacto profesional</h2>
+  <p>Disponibilidad inmediata. Remoto en España, híbrido o presencial en Canarias. Español nativo e inglés intermedio.</p>
+  <div class="actions">
+    <a class="button primary" href="https://es.linkedin.com/in/jorge-artiles-sanchez-444990303">Contactar por LinkedIn <span aria-hidden="true">↗</span></a>
+    <a class="button" href="mailto:jorge.artsan@gmail.com">jorge.artsan@gmail.com</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Jorge Artiles Sánchez · Gran Canaria</p><a href="#inicio">Volver arriba ↑</a></div></footer>
+
+</body>
+</html>
